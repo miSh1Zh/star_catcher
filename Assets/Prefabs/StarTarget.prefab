@@ -4975,6 +4975,7 @@ GameObject:
   - component: {fileID: 338441900326705901}
   - component: {fileID: 3302577811289380041}
   - component: {fileID: 1423319729721562855}
+  - component: {fileID: 2453568312236214932}
   m_Layer: 0
   m_Name: StarTarget
   m_TagString: Star
@@ -5077,3 +5078,20 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1.5
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2453568312236214932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8606803616570047747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea687ad1f926a4518b1813724a1b9f9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StarTarget
+  collectVFXPrefab: {fileID: 0}
+  collectSound: {fileID: 8300000, guid: cd30ce0b5796c4b04b6edd3177899542, type: 3}
+  driftSpeed: 0.5
+  bobAmplitude: 0.3
+  bobFrequency: 1.5

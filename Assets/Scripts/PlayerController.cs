@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerController : MonoBehaviour
@@ -14,6 +15,7 @@ public class PlayerController : MonoBehaviour
     private Vector3 targetPosition;
     private Vector3 velocityRef;
     private Plane groundPlane;
+    private Camera mainCamera;
 
     void Awake()
     {
@@ -21,12 +23,19 @@ public class PlayerController : MonoBehaviour
         rb.useGravity = false;
         targetPosition = transform.position;
         groundPlane = new Plane(Vector3.back, Vector3.zero); // плоскость XY для 2D-вида
+        mainCamera = Camera.main;
     }
 
     void Update()
     {
+        if (mainCamera == null)
+            mainCamera = Camera.main;
+
+        if (mainCamera == null || !TryGetPointerPosition(out Vector2 pointerPosition))
+            return;
+
         // Получаем позицию мыши в мировых координатах
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        Ray ray = mainCamera.ScreenPointToRay(pointerPosition);
 
         if (groundPlane.Raycast(ray, out float distance))
         {
@@ -58,6 +67,24 @@ public class PlayerController : MonoBehaviour
         );
 
         rb.MovePosition(newPos);
+    }
+
+    private bool TryGetPointerPosition(out Vector2 pointerPosition)
+    {
+        if (Mouse.current != null)
+        {
+            pointerPosition = Mouse.current.position.ReadValue();
+            return true;
+        }
+
+        if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed)
+        {
+            pointerPosition = Touchscreen.current.primaryTouch.position.ReadValue();
+            return true;
+        }
+
+        pointerPosition = default;
+        return false;
     }
 
     // Визуализация игровой зоны в редакторе
