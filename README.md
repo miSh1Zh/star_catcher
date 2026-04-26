@@ -17,3 +17,8 @@
 - Камера на Cinemachine с мягким демпфированием и лёгким шумом в такт музыке
 - Визуальные эффекты через Particle System / VFX Graph: вспышки при сборе, шлейфы у звёзд
 - Запечённое освещение для статичного космического фона
+
+## Демонстрация результата
+
+Видео есть на google drive, по [ссылке](https://drive.google.com/drive/folders/14J4Oq0L4JhRfCUt18Vja_-0PKMNLXi6z?usp=sharing)
+
